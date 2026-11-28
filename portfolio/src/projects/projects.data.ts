@@ -54,44 +54,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "r-flex",
-    featured: true,
-    serviceIds: ["ecommerce"],
-    title: "R-Flex",
-    kind: "Client project",
-    // TODO(human): confirm R-Flex has agreed to be named as a client, and how
-    // they want to be credited.
-    client: "R-Flex",
-    clientDescription:
-      "A streetwear and lifestyle brand selling sneakers, belts, caps and shirts.",
-    sector: "Fashion & lifestyle retail",
-    year: "2024",
-    image: "r-flex",
-    imageAlt: "R-Flex logo",
-    summary:
-      "An e-commerce platform for a streetwear and lifestyle brand selling sneakers, belts, caps, and shirts.",
-    // TODO(human): how R-Flex sold before the build (e.g. physical shop,
-    // Instagram, WhatsApp orders) and what wasn't working about it.
-    problem: null,
-    whatWeDid:
-      "We designed and built a custom e-commerce platform for R-Flex, built around the brand's visual identity.",
-    // TODO(human): confirm and extend (payment methods, admin/stock tools,
-    // delivery options) — only features that actually shipped.
-    features: [
-      "Storefront in the R-Flex brand identity",
-      "Product catalogue for sneakers, belts, caps and shirts",
-      "Online ordering and checkout",
-    ],
-    // TODO(human): add screenshots of the live R-Flex site (phone + desktop).
-    // The only R-Flex image in the repo is the logo.
-    screenshots: [],
-    // TODO(human): one real outcome; qualitative is fine.
-    outcome: null,
-    // TODO(human): client quote pending approval.
-    quote: null,
-    technologies: ["React", "TypeScript", "Vite", "CSS"],
-  },
-  {
     slug: "kibandaski-finder",
     featured: true,
     serviceIds: ["web-apps"],

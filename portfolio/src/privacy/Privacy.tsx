@@ -21,10 +21,10 @@ export default function Privacy() {
       <h2 className="text-2xl font-semibold text-gray-950 pt-4">What we collect</h2>
       <ul className="list-disc pl-6 space-y-2">
         <li>
-          <strong>Contact form:</strong> your name, the phone number or email
-          you give us, your project description and budget range. The form is
-          delivered to our inbox by Web3Forms, which processes it on our
-          behalf.
+          <strong>Contact form:</strong> your name, email, optional company
+          name, the service and budget range you select, and your project
+          message. The form is delivered to our inbox by Web3Forms, which
+          processes it on our behalf.
         </li>
         <li>
           <strong>Call bookings:</strong> if you book a call, Calendly collects

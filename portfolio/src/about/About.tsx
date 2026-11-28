@@ -26,7 +26,8 @@ type Service = (typeof services)[number];
 /** Hero image for the About page. */
 const aboutHeroImage = {
   src: "https://res.cloudinary.com/djj0zq6qj/image/upload/v1792852833/geralt-team-2894828_1920_dcewqy.jpg",
-  alt: "The Gidev Innovations team at work",
+  // Honest alt until a real studio/team photo replaces this stock image.
+  alt: "People collaborating around laptops in a bright workspace",
 };
 
 /** Matches the Build / Grow & Support grouping used in the main menu. */

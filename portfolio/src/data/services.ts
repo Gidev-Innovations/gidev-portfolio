@@ -218,7 +218,7 @@ const serviceEntries: ServiceEntry[] = [
       "custom-web-apps-vs-instagram-shops-african-smes-2026",
       "questions-to-ask-a-software-studio-before-you-sign",
     ],
-    relatedProjects: ["r-flex"],
+    relatedProjects: [],
   },
   {
     slug: "mobile-apps",
@@ -373,7 +373,7 @@ const serviceEntries: ServiceEntry[] = [
       "custom-web-apps-vs-instagram-shops-african-smes-2026",
       "questions-to-ask-a-software-studio-before-you-sign",
     ],
-    relatedProjects: ["r-flex"],
+    relatedProjects: [],
   },
   {
     slug: "seo",
