@@ -50,7 +50,7 @@ export const BUSINESS = {
   phone: null as string | null,
   // TODO(confirm with Gidev): set false when the studio is not taking new projects. Drives the utility-bar status.
   acceptingProjects: true,
-  calendlyUrl: "https://calendly.com/gidevtech/30min",
+  calendlyUrl: "https://calendly.com/gidevinnovations/30min",
   callLength: "30-minute",
 } as const;
 
