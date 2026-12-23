@@ -12,6 +12,11 @@ export { manifest };
 const CLOUDINARY = "https://res.cloudinary.com/djj0zq6qj/image/upload";
 
 export const remoteImages = {
+  "team-richard-ouma": {
+    url: "https://res.cloudinary.com/djj0zq6qj/image/upload/v1798010005/colored_tsspk4.jpg",
+    width: 1600,
+    height: 2000,
+  },
   // TODO(human): placeholder — reuses the business-websites photo. Replace this url with a dedicated Web Applications photo.
   "service-web-apps": {
     url: `${CLOUDINARY}/v1793048050/1981-digital-oMe_FjZnHGU-unsplash_tfimb1.jpg`,
