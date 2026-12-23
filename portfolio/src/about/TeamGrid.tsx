@@ -1,79 +1,85 @@
-import { ArrowUpRight } from "lucide-react";
-import Eyebrow from "../components/Eyebrow";
+import { useState } from "react";
 import Reveal from "../components/Reveal";
 import ResponsiveImage from "../components/ResponsiveImage";
-import { trackPointer } from "../lib/spotlight";
 import { team, type TeamMember } from "../data/team";
 
 const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
+  name.split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("");
 
-function MemberCard({ member }: { member: TeamMember }) {
-  return (
-    <div
-      onPointerMove={trackPointer}
-      className="spot spot-border group h-full rounded-3xl border border-gray-200 bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border hover:shadow-[0_20px_60px_rgba(20,20,19,0.08)] motion-reduce:transform-none"
+const Portrait = ({ member, size }: { member: TeamMember; size: string }) =>
+  member.photo ? (
+    <ResponsiveImage
+      name={member.photo}
+      alt={member.photoAlt ?? `Portrait of ${member.name}`}
+      sizes="(min-width: 768px) 50vw, 90vw"
+      className="h-full w-full object-cover"
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      className={`flex h-full w-full items-center justify-center font-bold text-gray-950 ${size}`}
+      style={{ backgroundColor: "var(--color-brand-light)" }}
     >
-      <div className="aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-brand-light">
-        {member.photo ? (
-          <ResponsiveImage
-            name={member.photo}
-            alt={member.photoAlt ?? `Portrait of ${member.name}`}
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-6xl font-semibold text-brand-dark" aria-hidden="true">
-            {initials(member.name)}
-          </div>
-        )}
-      </div>
-      <div className="px-2 pb-3 pt-4">
-        <h3 className="text-lg font-semibold text-gray-950">{member.name}</h3>
-        <p className="text-sm font-medium text-brand-dark">{member.role}</p>
-        <p className="mt-2 text-sm leading-relaxed text-gray-600">{member.bio}</p>
-        {member.profileUrl && (
-          <a
-            href={member.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-dark underline underline-offset-4"
-          >
-            Profile <ArrowUpRight size={14} aria-hidden="true" />
-            <span className="sr-only"> of {member.name} (opens in a new tab)</span>
-          </a>
-        )}
-      </div>
-    </div>
+      {initials(member.name)}
+    </span>
   );
-}
 
-/** Hidden until src/data/team.ts has real entries. */
 export default function TeamGrid() {
-  if (team.length === 0) return null;
+  const [selected, setSelected] = useState(0);
+  const person = team[selected];
 
   return (
-    <section aria-labelledby="about-team-heading" className="mb-28">
-      <Reveal className="mb-14 text-center">
-        <div className="text-center">
-          <Eyebrow>The team</Eyebrow>
-        </div>
-        <h2 id="about-team-heading" className="text-4xl font-semibold tracking-[-0.04em] text-gray-950 md:text-5xl">
-          The people behind the work
+    <section aria-labelledby="team-heading" className="mb-28">
+      <Reveal className="rounded-[28px] bg-gray-950 p-6 md:p-12">
+        <h2 id="team-heading" className="text-4xl md:text-6xl font-semibold tracking-[-0.04em] text-white">
+          Meet the people
+          <span className="block" style={{ color: "var(--color-brand)" }}>
+            behind your project
+          </span>
         </h2>
+        <p className="mt-4 max-w-md text-gray-300">Pick a face to see what they do.</p>
+
+        <div className="mt-10 grid items-center gap-8 md:grid-cols-[2fr_3fr]" aria-live="polite">
+          <div className="aspect-square overflow-hidden rounded-3xl -rotate-2 motion-safe:transition-transform motion-safe:duration-300 hover:rotate-0">
+            <Portrait member={person} size="text-7xl" />
+          </div>
+          <div>
+            <h3 className="text-3xl font-bold text-white">{person.name}</h3>
+            <p className="mt-1 font-semibold" style={{ color: "var(--color-brand)" }}>
+              {person.role}
+            </p>
+            <p className="mt-4 leading-relaxed text-gray-300">{person.bio}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {person.skills.map((skill) => (
+                <li key={skill} className="rounded-full border border-gray-700 px-4 py-1.5 text-sm text-white">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {team.map((member, i) => (
+            <button
+              key={member.name}
+              type="button"
+              aria-pressed={selected === i}
+              onClick={() => setSelected(i)}
+              className={`group rounded-2xl p-2 text-left motion-safe:transition-all motion-safe:duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+                selected === i ? "bg-white" : "bg-gray-900"
+              }`}
+            >
+              <span className="block aspect-square overflow-hidden rounded-xl">
+                <Portrait member={member} size="text-3xl" />
+              </span>
+              <span className={`mt-2 block text-sm font-semibold ${selected === i ? "text-gray-950" : "text-white"}`}>
+                {member.name}
+              </span>
+            </button>
+          ))}
+        </div>
       </Reveal>
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {team.map((member, index) => (
-          <Reveal as="li" key={member.id} delay={(index % 4) * 80}>
-            <MemberCard member={member} />
-          </Reveal>
-        ))}
-      </ul>
     </section>
   );
 }
