@@ -17,6 +17,11 @@ export const remoteImages = {
     width: 1600,
     height: 2000,
   },
+  "team-francise-ndeta": {
+    url: "https://res.cloudinary.com/djj0zq6qj/image/upload/v1798189530/Professional_Passport_Portrait_of_a_Man_phakfo.png",
+    width: 1600,
+    height: 2000,
+  },
   // TODO(human): placeholder — reuses the business-websites photo. Replace this url with a dedicated Web Applications photo.
   "service-web-apps": {
     url: `${CLOUDINARY}/v1793048050/1981-digital-oMe_FjZnHGU-unsplash_tfimb1.jpg`,
