@@ -1,0 +1,13 @@
+# Response headers applied by Cloudflare static assets. scripts/serve-build.mjs
+# applies the same file locally, so the Playwright specs run under this policy.
+#
+# script-src needs 'unsafe-inline' because React Router writes inline hydration
+# scripts that differ on every pre-rendered page. Adding a third-party script,
+# frame or API (analytics, for example) means adding its origin here.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: https://res.cloudinary.com https://assets.calendly.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
