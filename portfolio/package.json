@@ -15,7 +15,7 @@
     "test:responsive": "npm run build && playwright test"
   },
   "dependencies": {
-    "@react-router/node": "7.18.2",
+    "@react-router/node": "7.18.8",
     "@tailwindcss/vite": "^4.2.0",
     "framer-motion": "^12.34.2",
     "isbot": "^5",
@@ -23,15 +23,15 @@
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router": "7.18.2",
-    "react-router-dom": "7.18.2",
+    "react-router": "7.18.8",
+    "react-router-dom": "7.18.8",
     "simple-icons": "^16.35.0",
     "tailwindcss": "^4.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "@playwright/test": "^1.64.1",
-    "@react-router/dev": "7.18.2",
+    "@react-router/dev": "7.18.8",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -39,10 +39,10 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "subset-font": "^2.9.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
-    "vite": "^7.3.1"
+    "vite": "^7.3.8"
   }
 }

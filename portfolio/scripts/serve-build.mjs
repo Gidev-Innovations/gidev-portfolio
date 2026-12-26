@@ -2,7 +2,8 @@
  * Serves build/client the way Cloudflare static assets does with
  * html_handling "drop-trailing-slash": /path resolves to /path/index.html,
  * /path/ redirects to /path, unknown paths get 404.html with a 404 status,
- * text is brotli/gzip compressed. Used by the
+ * text is brotli/gzip compressed, and the "/*" rule in _headers is applied.
+ * Listens on localhost only. Used by the
  * Playwright responsive spec and Lighthouse runs so they test the pre-rendered
  * HTML rather than the dev server.
  *
@@ -10,7 +11,7 @@
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 
@@ -35,11 +36,36 @@ const types = {
   ".woff2": "font/woff2",
 };
 
+/** Headers from the "/*" rule of the built _headers file. */
+async function loadHeaders() {
+  const lines = (await readFile(join(root, "_headers"), "utf8")).split(/\r?\n/);
+  const headers = {};
+  let active = false;
+  for (const line of lines) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+    if (!/^\s/.test(line)) {
+      active = line.trim() === "/*";
+    } else if (active) {
+      const colon = line.indexOf(":");
+      headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+    }
+  }
+  return headers;
+}
+
+const siteHeaders = await loadHeaders();
+
 async function resolve(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath.split("?")[0])).replace(/^(\.\.[/\\])+/, "");
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch {
+    return null; // malformed escape such as /%
+  }
+  const clean = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   for (const candidate of [clean, join(clean, "index.html")]) {
     const file = join(root, candidate);
-    if (!file.startsWith(root)) return null;
+    if (file !== root && !file.startsWith(root + sep)) return null;
     try {
       if ((await stat(file)).isFile()) return file;
     } catch {
@@ -49,13 +75,15 @@ async function resolve(urlPath) {
   return null;
 }
 
-createServer(async (req, res) => {
-  const [pathname, query] = (req.url ?? "/").split("?");
+async function handle(req, res) {
+  const [rawPath, query] = (req.url ?? "/").split("?");
+  // Collapse leading slashes so a redirect can never point at another host.
+  const pathname = rawPath.replace(/^[/\\]+/, "/");
   if (pathname.length > 1 && pathname.endsWith("/")) {
     res.writeHead(307, { location: pathname.slice(0, -1) + (query ? `?${query}` : "") });
     return res.end();
   }
-  const file = await resolve(req.url ?? "/");
+  const file = await resolve(pathname);
   const status = file ? 200 : 404;
   const path = file ?? join(root, "404.html");
   const body = await readFile(path);
@@ -65,10 +93,19 @@ createServer(async (req, res) => {
   const compressible = /^(text|application)\/|svg/.test(type);
   const encoding = !compressible ? null : accept.includes("br") ? "br" : accept.includes("gzip") ? "gzip" : null;
   res.writeHead(status, {
+    ...siteHeaders,
     "content-type": type,
     "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
     vary: "accept-encoding",
     ...(encoding && { "content-encoding": encoding }),
   });
   res.end(encoding === "br" ? brotliCompressSync(body) : encoding === "gzip" ? gzipSync(body) : body);
-}).listen(port, () => console.log(`Serving build/client on http://localhost:${port}`));
+}
+
+createServer((req, res) => {
+  handle(req, res).catch((error) => {
+    console.error(error);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+}).listen(port, "localhost", () => console.log(`Serving build/client on http://localhost:${port}`));

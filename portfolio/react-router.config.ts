@@ -2,6 +2,7 @@ import type { Config } from "@react-router/dev/config";
 import { siteRoutes } from "./src/data/site";
 import { blogPosts } from "./src/blog/blogData";
 import { services } from "./src/data/services";
+import { projects } from "./src/projects/projects.data";
 
 export default {
   // Keeps the existing src/ layout instead of moving everything into app/.
@@ -29,6 +30,7 @@ export default {
     ...services.flatMap((service) =>
       [service.slug, ...(service.aliases ?? [])].map((slug) => `/services/${slug}`),
     ),
+    ...projects.map((p) => `/projects/${p.slug}`),
     ...blogPosts.map((p) => `/blog/${p.slug}`),
   ],
 } satisfies Config;
