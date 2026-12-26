@@ -95,7 +95,7 @@ function ProjectDetails() {
           <p className="text-gray-900 font-semibold">{project.client}</p>
           <p className="text-gray-600 leading-relaxed mt-1">{project.clientDescription}</p>
           <p className="text-gray-500 text-sm mt-2">
-            {project.sector} · {project.year}
+            {[project.sector, project.year].filter(Boolean).join(" · ")}
           </p>
         </Section>
 

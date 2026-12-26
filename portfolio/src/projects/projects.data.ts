@@ -25,7 +25,8 @@ export type Project = {
   /** One line on who the client is and what they sell. */
   clientDescription: string;
   sector: string;
-  year: string;
+  /** Year delivered; null hides it. */
+  year: string | null;
   image: ImageName;
   imageAlt: string;
   /** Show on the homepage "Selected work" teasers. */
@@ -54,78 +55,134 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "kibandaski-finder",
-    featured: true,
+    slug: "lakeside-healthcare",
+    featured: false,
     serviceIds: ["web-apps"],
-    title: "Kibandaski Finder",
-    kind: "Open-source studio project",
-    client: "Gidev Innovations (community open-source)",
-    clientDescription: "Our own non-commercial, community-run directory.",
-    sector: "Local food discovery",
-    year: "2026",
-    image: "kibandaski",
-    imageAlt: "Kibanda dishes — chapati, sukuma wiki, beans, mandazi and chai — under a kibanda menu board",
+    title: "Lakeside Healthcare Management System",
+    // Client work; naming confirmed by Gidev on 26 Dec 2026 for this and the three entries below.
+    kind: "Client project",
+    client: "Lakeside Healthcare",
+    clientDescription: "A healthcare provider with clinical and operations staff.",
+    sector: "Healthcare",
+    // TODO(human): year delivered.
+    year: null,
+    image: "lakeside-hms",
+    imageAlt: "Lakeside Healthcare staff sign-in screen on a dark teal background",
     summary:
-      "An open-source directory for discovering fixed kibandas and mobile street-food vendors, with map browse, prices, hours and honest reviews.",
-    whyWeBuiltIt:
-      "Local food vendors are hard to find unless you already know where to walk, and no free shared directory covered them.",
-    problem:
-      "Small local food vendors — both pinned kibandas and mobile route-based sellers — are hard to find unless you already know where to walk. Delivery apps and paid map listings rarely cover them, so people rely on word of mouth, miss opening hours and prices, and have no shared place for honest reviews from real customers.",
+      "A staff web app that brings patients, appointments, operation schedules, shifts and leave requests into one workspace.",
+    // TODO(human): how the team worked before, and what wasn't working.
+    problem: null,
     whatWeDid:
-      "We are building Kibandaski Finder as a community-run, non-commercial directory: vendors register as fixed (map pin) or mobile (route + schedule), anyone can browse on a map or list with search and filters, and signed-in users leave ratings and reviews. Directions hand off to Google Maps while browsing uses Leaflet and OpenStreetMap so there is no paid map API. New listings go through a lightweight moderation queue before they go public. Design is complete; Next.js scaffolding and Cloudflare deployment are underway.",
-    features: [],
-    screenshots: [],
-    quote: null,
-    outcome:
-      "A coming-soon site is live at kibandaski.gidevtech.com, and the full plan, design, and stack reasoning are public on GitHub so contributors can pick the project up without starting from zero. The product itself is still in build — no usage metrics yet.",
-    technologies: [
-      "Next.js",
-      "Neon / PostGIS",
-      "Drizzle",
-      "Auth.js",
-      "Cloudflare R2",
-      "Leaflet",
+      "We built a sign-in-only web app for healthcare staff. Clinical work and staff operations sit side by side, so the people caring for patients and the people organising shifts work from the same system.",
+    features: [
+      "Patient lists with acuity levels and patient summaries",
+      "Appointments and operation schedules",
+      "Care updates, recent treatments and staff messages",
+      "Shift attendance and leave requests",
+      "Analytics with clinical and staffing reports",
     ],
-    liveUrl: "https://kibandaski.gidevtech.com/",
-    repoUrl: "https://github.com/Josekariz/kibandaski-finder",
+    screenshots: [],
+    // TODO(human): one real outcome; qualitative is fine.
+    outcome: null,
+    quote: null,
+    technologies: ["React", "Supabase"],
+    liveUrl: "https://lakeside-hms.vercel.app/",
   },
   {
-    slug: "sticky-day",
-    featured: true,
+    slug: "impact-outsourcing-hrms",
+    featured: false,
     serviceIds: ["web-apps"],
-    title: "Sticky Day",
-    kind: "Studio project",
-    client: "Gidev Innovations (own product, open source)",
-    clientDescription: "Our own product, built and used in-house.",
-    sector: "Personal productivity",
-    year: "2026",
-    image: "sticky-day",
-    imageAlt: "Sticky Day board with colourful sticky notes, a timer clipboard and a done tray",
+    title: "Human Resource Management System",
+    kind: "Client project",
+    client: "Impact Outsourcing Limited",
+    clientDescription: "A Kenyan outsourcing company with teams in Nairobi, Mombasa and Kisumu.",
+    sector: "Human resources",
+    // TODO(human): year delivered.
+    year: null,
+    image: "impact-hrms",
+    imageAlt: "Impact Outsourcing HR system sign-in page with attendance and payslip previews",
     summary:
-      "A whiteboard for your day: type what you want to get done, AI turns it into sticky notes, and at day's end the app writes you a short note on how it went.",
-    whyWeBuiltIt:
-      "Most planners make you fill in forms before you've thought about your day; we wanted one that starts from a plain sentence.",
-    problem:
-      "Most planners ask you to structure your day before you've thought about it — fields, priorities, due dates — and then report on it like a manager. People who think in sentences, not forms, end up with a to-do app they stop opening. There was also no low-cost way to learn what it takes to run a real AI feature in production: prompt design, model fallback, cost caps, privacy.",
+      "An HR system for Impact Outsourcing: attendance, leave, payroll and hiring for every branch, in one place.",
+    // TODO(human): how HR was run before, and what wasn't working.
+    problem: null,
     whatWeDid:
-      "We built Sticky Day as a single-page board: one text box takes a plain-language brain dump and a language model splits it into notes with a rough time and energy level; notes are dragged to a clipboard to work on with a timer, to a tray when done, or to a restorable bin. Unfinished notes roll over to tomorrow. At a time the user chooses, in their own timezone, the app writes an end-of-day page in a warm, non-corporate voice on a rotating theme, with no minutes or scores. Every model answer is validated against a schema before it touches anything; the app does its own arithmetic. Models run in a fallback chain across Gemini and Groq free tiers, with per-account daily caps, row-level security in Postgres, and a privacy page that states plainly what the providers' free-tier terms allow.",
-    features: [],
-    screenshots: [],
-    quote: null,
-    outcome:
-      "Version 1 is live at sticky-day.vercel.app with Google sign-in and three pages — board, calendar, your day. The code is open source with a self-hosting guide, so anyone can run it on their own keys. It is in daily use by its author; no usage metrics are published yet.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "Postgres / RLS",
-      "Vercel AI SDK",
-      "Gemini / Groq",
-      "Tailwind",
-      "Framer Motion",
+      "We built one web app for the whole employee journey, from recruitment to payslips. Staff sign in with their work email, and an administrator creates each account.",
+    features: [
+      "Employee records",
+      "Attendance and leave",
+      "Payroll, with tax and levies worked out",
+      "Recruitment and performance",
+      "Reports across branches",
     ],
-    liveUrl: "https://sticky-day.vercel.app",
-    repoUrl: "https://github.com/Josekariz/sticky-day",
+    screenshots: [],
+    // TODO(human): one real outcome; qualitative is fine.
+    outcome: null,
+    quote: null,
+    technologies: ["React", "React Router", "Tailwind", "Supabase"],
+    liveUrl: "https://impact-outsourcing-hrms-brown.vercel.app/login",
+  },
+  {
+    slug: "r-flex",
+    featured: false,
+    serviceIds: ["ecommerce"],
+    title: "R-Flex E-commerce Website",
+    kind: "Client project",
+    client: "R-Flex",
+    clientDescription: "A streetwear brand selling sneakers.",
+    sector: "Fashion retail",
+    year: "2024",
+    image: "r-flex-site",
+    imageAlt: "R-Flex homepage with the headline Step into style over a wall of sneakers",
+    summary:
+      "An online store for a streetwear brand, with a sneaker catalogue priced in Kenyan shillings, new arrivals and a cart.",
+    // TODO(human): how R-Flex sold before the build and what wasn't working.
+    problem: null,
+    whatWeDid:
+      "We designed and built an online store around the brand's bold black-and-white look. Shoppers can browse the collection, open a product, add it to the cart and reach the team on WhatsApp.",
+    features: [
+      "Shop, new arrivals and product pages",
+      "Prices in Kenyan shillings",
+      "Shopping cart",
+      "WhatsApp contact from the store",
+    ],
+    screenshots: [],
+    // TODO(human): one real outcome; qualitative is fine.
+    outcome: null,
+    quote: null,
+    technologies: ["React", "React Router", "Tailwind"],
+    liveUrl: "https://rflexweb.vercel.app",
+  },
+  {
+    slug: "michelle-njeri-portfolio",
+    featured: false,
+    serviceIds: ["business-websites"],
+    title: "Michelle Njeri Professional Portfolio",
+    kind: "Client project",
+    client: "Michelle Njeri",
+    clientDescription: "An event host, MC, panel moderator and voice-over artist.",
+    sector: "Events and media",
+    // TODO(human): year delivered.
+    year: null,
+    image: "mcmichelle",
+    imageAlt: "Michelle Njeri portfolio homepage, with Michelle speaking into a microphone at an event",
+    summary:
+      "A portfolio website for an event host, MC and voice-over artist, with past events, video work and an easy way to get in touch.",
+    // TODO(human): what Michelle used before, and what wasn't working.
+    problem: null,
+    whatWeDid:
+      "We built a single-page portfolio that shows event organisers what Michelle does and lets them watch it. Services, recent events and videos lead to a clear contact section.",
+    features: [
+      "Services: hosting, moderation, communications support and voice-over",
+      "Recent events",
+      "Videos of hosted events and voice-over work",
+      "Contact section",
+    ],
+    screenshots: [],
+    // TODO(human): one real outcome; qualitative is fine.
+    outcome: null,
+    quote: null,
+    technologies: ["React", "Tailwind", "Framer Motion"],
+    liveUrl: "https://mcmichelle.com/",
   },
 ];
 

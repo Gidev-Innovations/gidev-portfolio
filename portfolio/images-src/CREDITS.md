@@ -13,6 +13,10 @@ This folder is not deployed.
 | code-screen.jpg | Business websites service | TODO(human) | TODO(human) |
 | kibandaski.jpg | Kibandaski project, mobile apps service (stand-in) | Gidev project asset | Own |
 | sticky-day.webp | Sticky Day project | Gidev project asset | Own |
+| lakeside-hms.webp | Lakeside project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
+| impact-hrms.webp | Human Resource Management System project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
+| r-flex-site.webp | R-Flex project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
+| mcmichelle.webp | Michelle Njeri portfolio project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
 | r-flex.png | R-Flex project (logo only) | Client brand asset | TODO(human): confirm permission |
 
 Do not describe a photo's location (e.g. "Nairobi") in alt text or filenames
