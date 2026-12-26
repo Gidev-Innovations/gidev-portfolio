@@ -59,15 +59,15 @@ export const projects: Project[] = [
     featured: false,
     serviceIds: ["web-apps"],
     title: "Lakeside Healthcare Management System",
-    // Client work; naming confirmed by Gidev on 26 Dec 2026 for this and the three entries below.
+    // Client work. Gidev asked not to name clients in the text of these four entries.
     kind: "Client project",
-    client: "Lakeside Healthcare",
+    client: "Private client, healthcare sector",
     clientDescription: "A healthcare provider with clinical and operations staff.",
     sector: "Healthcare",
     // TODO(human): year delivered.
     year: null,
     image: "lakeside-hms",
-    imageAlt: "Lakeside Healthcare staff sign-in screen on a dark teal background",
+    imageAlt: "Healthcare staff sign-in screen on a dark teal background",
     summary:
       "A staff web app that brings patients, appointments, operation schedules, shifts and leave requests into one workspace.",
     // TODO(human): how the team worked before, and what wasn't working.
@@ -89,20 +89,20 @@ export const projects: Project[] = [
     liveUrl: "https://lakeside-hms.vercel.app/",
   },
   {
-    slug: "impact-outsourcing-hrms",
+    slug: "human-resource-management-system",
     featured: false,
     serviceIds: ["web-apps"],
     title: "Human Resource Management System",
     kind: "Client project",
-    client: "Impact Outsourcing Limited",
+    client: "Private client, outsourcing sector",
     clientDescription: "A Kenyan outsourcing company with teams in Nairobi, Mombasa and Kisumu.",
     sector: "Human resources",
     // TODO(human): year delivered.
     year: null,
     image: "impact-hrms",
-    imageAlt: "Impact Outsourcing HR system sign-in page with attendance and payslip previews",
+    imageAlt: "HR system sign-in page with attendance and payslip previews",
     summary:
-      "An HR system for Impact Outsourcing: attendance, leave, payroll and hiring for every branch, in one place.",
+      "An HR system covering attendance, leave, payroll and hiring for every branch, in one place.",
     // TODO(human): how HR was run before, and what wasn't working.
     problem: null,
     whatWeDid:
@@ -127,12 +127,12 @@ export const projects: Project[] = [
     serviceIds: ["ecommerce"],
     title: "R-Flex E-commerce Website",
     kind: "Client project",
-    client: "R-Flex",
+    client: "Private client, fashion retail sector",
     clientDescription: "A streetwear brand selling sneakers.",
     sector: "Fashion retail",
     year: "2024",
     image: "r-flex-site",
-    imageAlt: "R-Flex homepage with the headline Step into style over a wall of sneakers",
+    imageAlt: "Online store homepage with the headline Step into style over a wall of sneakers",
     summary:
       "An online store for a streetwear brand, with a sneaker catalogue priced in Kenyan shillings, new arrivals and a cart.",
     // TODO(human): how R-Flex sold before the build and what wasn't working.
@@ -153,24 +153,24 @@ export const projects: Project[] = [
     liveUrl: "https://rflexweb.vercel.app",
   },
   {
-    slug: "michelle-njeri-portfolio",
+    slug: "professional-portfolio",
     featured: false,
     serviceIds: ["business-websites"],
-    title: "Michelle Njeri Professional Portfolio",
+    title: "Professional Portfolio Website",
     kind: "Client project",
-    client: "Michelle Njeri",
+    client: "Private client, events sector",
     clientDescription: "An event host, MC, panel moderator and voice-over artist.",
     sector: "Events and media",
     // TODO(human): year delivered.
     year: null,
-    image: "mcmichelle",
-    imageAlt: "Michelle Njeri portfolio homepage, with Michelle speaking into a microphone at an event",
+    image: "professional-portfolio",
+    imageAlt: "Round gold monogram logo with a microphone on a dark background",
     summary:
       "A portfolio website for an event host, MC and voice-over artist, with past events, video work and an easy way to get in touch.",
-    // TODO(human): what Michelle used before, and what wasn't working.
+    // TODO(human): what the client used before, and what wasn't working.
     problem: null,
     whatWeDid:
-      "We built a single-page portfolio that shows event organisers what Michelle does and lets them watch it. Services, recent events and videos lead to a clear contact section.",
+      "We built a single-page portfolio that shows event organisers what the client does, with videos to watch. Services, recent events and videos lead to a clear contact section.",
     features: [
       "Services: hosting, moderation, communications support and voice-over",
       "Recent events",

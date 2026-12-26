@@ -16,7 +16,7 @@ This folder is not deployed.
 | lakeside-hms.webp | Lakeside project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
 | impact-hrms.webp | Human Resource Management System project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
 | r-flex-site.webp | R-Flex project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
-| mcmichelle.webp | Michelle Njeri portfolio project | Screenshot of the live site, 26 Dec 2026 | Client site; naming confirmed by Gidev, 26 Dec 2026 |
+| professional-portfolio.webp | Professional portfolio project | Client logo from the live site, 26 Dec 2026 | Client brand asset; use requested by Gidev, do not name the client |
 | r-flex.png | R-Flex project (logo only) | Client brand asset | TODO(human): confirm permission |
 
 Do not describe a photo's location (e.g. "Nairobi") in alt text or filenames
