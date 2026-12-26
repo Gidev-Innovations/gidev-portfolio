@@ -18,6 +18,16 @@
       1200
     ]
   },
+  "impact-hrms": {
+    "width": 1440,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1440
+    ]
+  },
   "kibandaski": {
     "width": 1402,
     "height": 1122,
@@ -28,6 +38,26 @@
       1402
     ]
   },
+  "lakeside-hms": {
+    "width": 1440,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1440
+    ]
+  },
+  "professional-portfolio": {
+    "width": 1440,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1440
+    ]
+  },
   "r-flex": {
     "width": 1536,
     "height": 1024,
@@ -36,6 +66,16 @@
       768,
       1200,
       1536
+    ]
+  },
+  "r-flex-site": {
+    "width": 1440,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1440
     ]
   },
   "shop-owner-tablet": {

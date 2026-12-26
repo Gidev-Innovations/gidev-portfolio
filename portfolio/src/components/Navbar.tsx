@@ -16,6 +16,7 @@ import { serviceGroups, services } from "../data/services";
 
 const links = [
   { label: "Home", to: "/" },
+  { label: "Projects", to: "/projects" },
   { label: "About", to: "/about" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },

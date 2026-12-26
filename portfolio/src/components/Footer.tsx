@@ -8,6 +8,7 @@ import Reveal from "./Reveal";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const COMPANY_LINKS = [
+  { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

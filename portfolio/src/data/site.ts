@@ -88,6 +88,14 @@ export const siteRoutes: SiteRoute[] = [
     changefreq: "monthly",
   },
   {
+    path: "/projects",
+    title: "Our Projects | Gidev Innovations",
+    description:
+      "Healthcare and HR systems, an online store and a professional portfolio: see what Gidev has built for clients and visit each one live.",
+    priority: "0.9",
+    changefreq: "monthly",
+  },
+  {
     path: "/about",
     title: "About Gidev Innovations | Digital Products & AI",
     description:
