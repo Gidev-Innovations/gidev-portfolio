@@ -14,7 +14,7 @@ function Projects() {
         eyebrow="Selected work"
         title="Work we can stand behind"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Work" }]}
-        intro="Client work and our own studio products, written up honestly: who it was for, the problem, what we built, and where it stands today. Studio projects are labelled as such."
+        intro="Client work, written up honestly: who it was for and what we built. Open any project to see the details and visit the live site."
       />
 
       <div className="gidev-stage">
